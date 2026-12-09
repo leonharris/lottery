@@ -29,30 +29,30 @@
     }
   },
   "lotto": {
-    "last_reported_draw_date": "2026-12-05",
+    "last_reported_draw_date": "2026-12-09",
     "modes": {
       "random": {
         "2026": {
-          "cost": 640.0,
-          "draws": 32,
-          "lines": 320,
-          "winnings": 96.0
+          "cost": 660.0,
+          "draws": 33,
+          "lines": 330,
+          "winnings": 106.0
         }
       },
       "topn": {
         "2026": {
-          "cost": 64.0,
-          "draws": 32,
-          "lines": 32,
+          "cost": 66.0,
+          "draws": 33,
+          "lines": 33,
           "winnings": 25.0
         }
       },
       "weighted": {
         "2026": {
-          "cost": 640.0,
-          "draws": 32,
-          "lines": 320,
-          "winnings": 90.0
+          "cost": 660.0,
+          "draws": 33,
+          "lines": 330,
+          "winnings": 111.0
         }
       }
     }
