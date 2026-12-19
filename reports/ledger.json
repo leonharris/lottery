@@ -1,58 +1,58 @@
 {
   "euromillions": {
-    "last_reported_draw_date": "2026-12-11",
+    "last_reported_draw_date": "2026-12-15",
     "modes": {
       "random": {
         "2026": {
-          "cost": 850.0,
-          "draws": 34,
-          "lines": 340,
+          "cost": 875.0,
+          "draws": 35,
+          "lines": 350,
           "winnings": 114.3
         }
       },
       "topn": {
         "2026": {
-          "cost": 85.0,
-          "draws": 34,
-          "lines": 34,
+          "cost": 87.5,
+          "draws": 35,
+          "lines": 35,
           "winnings": 9.2
         }
       },
       "weighted": {
         "2026": {
-          "cost": 850.0,
-          "draws": 34,
-          "lines": 340,
-          "winnings": 87.6
+          "cost": 875.0,
+          "draws": 35,
+          "lines": 350,
+          "winnings": 91.5
         }
       }
     }
   },
   "lotto": {
-    "last_reported_draw_date": "2026-12-12",
+    "last_reported_draw_date": "2026-12-19",
     "modes": {
       "random": {
         "2026": {
-          "cost": 680.0,
-          "draws": 34,
-          "lines": 340,
-          "winnings": 108.0
+          "cost": 720.0,
+          "draws": 36,
+          "lines": 360,
+          "winnings": 111.0
         }
       },
       "topn": {
         "2026": {
-          "cost": 68.0,
-          "draws": 34,
-          "lines": 34,
+          "cost": 72.0,
+          "draws": 36,
+          "lines": 36,
           "winnings": 25.0
         }
       },
       "weighted": {
         "2026": {
-          "cost": 680.0,
-          "draws": 34,
-          "lines": 340,
-          "winnings": 111.0
+          "cost": 720.0,
+          "draws": 36,
+          "lines": 360,
+          "winnings": 114.0
         }
       }
     }
