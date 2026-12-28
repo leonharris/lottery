@@ -70,6 +70,28 @@ h1 + p {
 	height: var(--ball-size-star);
 	line-height: var(--ball-size-star);
 }
+/* Wider screens: larger gap with a divider between main numbers and stars */
+@media (min-width: 700px) {
+	.ball-grid {
+		--star-gap: 64px;
+	}
+	.ball-grid--compact {
+		--star-gap: 44px;
+	}
+	.ball-row--stars {
+		position: relative;
+	}
+	.ball-row--stars::before {
+		content: '';
+		position: absolute;
+		top: 10%;
+		bottom: 10%;
+		left: calc(var(--star-gap) / -2 - 1px);
+		width: 2px;
+		border-radius: 1px;
+		background: #d0ccc2;
+	}
+}
 .lines-stepper {
 	display: flex;
 	align-items: center;
