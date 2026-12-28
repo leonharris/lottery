@@ -119,6 +119,7 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
 // --- lines per spin ---
 
 const MAX_LINES = 10;
+const MAX_BIG_LINES = 4; // above this, balls switch to the compact size
 const lines_minus = document.getElementById('lines-minus');
 const lines_plus = document.getElementById('lines-plus');
 const lines_label = document.getElementById('lines-label');
@@ -204,7 +205,8 @@ function generateNumbers(line, max, quantity, key, isStar) {
 function spin() {
     const lines = linesPerSpin();
     reset_balls();
-    lotto_grid.classList.toggle('ball-grid--multi', lines > 1);
+    lotto_grid.classList.toggle('ball-grid--compact', lines > MAX_BIG_LINES);
+    lotto_grid.style.setProperty('--lines', lines);
     for (let i = 0; i < lines; i++) {
         const line = document.createElement('div');
         line.setAttribute('class', 'ball-line');

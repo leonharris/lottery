@@ -29,7 +29,9 @@ h1 + p {
 }
 /* Every line stays on a single row: balls shrink to fit narrow screens */
 .ball-grid {
-	--ball-max: 100px;
+	--lines: 1;
+	/* Full size, easing down to 80px if the lines would not fit the screen height (390px = everything but the balls) */
+	--ball-max: clamp(80px, calc((100vh - 390px) / var(--lines) - 1rem), 100px);
 	--ball-gap: clamp(6px, 1.6vw, 16px);
 	--star-gap: calc(var(--ball-gap) + 10px);
 	--star-scale: 0.85;
@@ -42,8 +44,8 @@ h1 + p {
 .ball-grid[data-draw-type=euromillions] {
 	--ball-size: min(var(--ball-max), calc((100vw - 2rem - 5 * var(--ball-gap) - var(--star-gap)) / 7));
 }
-/* Several lines: smaller balls */
-.ball-grid--multi {
+/* Many lines: smaller balls */
+.ball-grid--compact {
 	--ball-max: 52px;
 	--ball-gap: 6px;
 	--star-scale: 1;
