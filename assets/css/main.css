@@ -6,8 +6,10 @@ body {
 	font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
 	text-align: center;
 	display: flex;
-	height: 100vh;
-	height: 100dvh;
+	position: relative;
+	box-sizing: border-box;
+	min-height: 100vh;
+	min-height: 100dvh;
 	justify-content: center;
 	align-items: center;
 	flex-direction: column;
@@ -15,7 +17,7 @@ body {
 	line-height: 1.5;
 	background-color: #fffcf6;
 	margin: 0;
-	padding: 0 1rem;
+	padding: 5rem 1rem;
 }
 h1 {
 	margin-top: -2rem;
@@ -53,6 +55,68 @@ h1 + p {
 }
 .ball-row--stars .number {
 	font-size: 24px;
+}
+.ball-line {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	width: 100%;
+}
+/* Several lines: smaller balls, each line (stars included) on a single row */
+.ball-grid--multi {
+	--ball-size: min(52px, calc((100vw - 2rem - 46px) / 7));
+	gap: 10px;
+}
+.ball-grid--multi .ball-line {
+	flex-direction: row;
+	justify-content: center;
+	gap: 16px;
+}
+.ball-grid--multi .ball-row {
+	width: auto;
+	flex-wrap: nowrap;
+	gap: 6px;
+}
+.ball-grid--multi .ball-row .ball {
+	width: var(--ball-size);
+	height: var(--ball-size);
+	line-height: var(--ball-size);
+	box-shadow: inset -8px -8px 14px rgba(0,0,0,.15);
+}
+.ball-grid--multi .ball-row .number {
+	font-size: 17px;
+	border-bottom-width: 2px;
+}
+.lines-stepper {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.lines-label {
+	min-width: 4.5rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+.step-btn {
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #e8e8e8;
+	color: navy;
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+.step-btn:hover:not(:disabled) {
+	background: #d4d4d4;
+}
+.step-btn:disabled {
+	opacity: 0.4;
+	cursor: default;
 }
 .actions {
 	display: flex;
