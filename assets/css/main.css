@@ -27,65 +27,46 @@ h1 {
 h1 + p {
 	margin-bottom: 50px;
 }
+/* Every line stays on a single row: balls shrink to fit narrow screens */
 .ball-grid {
+	--ball-max: 100px;
+	--ball-gap: clamp(6px, 1.6vw, 16px);
+	--star-gap: calc(var(--ball-gap) + 10px);
+	--star-scale: 0.85;
+	--ball-size: min(var(--ball-max), calc((100vw - 2rem - 5 * var(--ball-gap)) / 6));
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 1rem;
 }
-.ball-row {
-	display: flex;
-	justify-content: center;
-	gap: 1rem;
-	flex-wrap: wrap;
-	width: 100%;
+.ball-grid[data-draw-type=euromillions] {
+	--ball-size: min(var(--ball-max), calc((100vw - 2rem - 5 * var(--ball-gap) - var(--star-gap)) / 7));
 }
-.ball-row--stars .ball {
-	width: 85px;
-	height: 85px;
-	line-height: 85px;
-}
-.ball-row--stars .number {
-	font-size: 24px;
-}
-.ball-row--stars .ball {
-	width: 85px;
-	height: 85px;
-	line-height: 85px;
-}
-.ball-row--stars .number {
-	font-size: 24px;
+/* Several lines: smaller balls */
+.ball-grid--multi {
+	--ball-max: 52px;
+	--ball-gap: 6px;
+	--star-scale: 1;
+	gap: 10px;
 }
 .ball-line {
 	display: flex;
-	flex-direction: column;
-	gap: 1rem;
-	width: 100%;
-}
-/* Several lines: smaller balls, each line (stars included) on a single row */
-.ball-grid--multi {
-	--ball-size: min(52px, calc((100vw - 2rem - 46px) / 7));
-	gap: 10px;
-}
-.ball-grid--multi .ball-line {
-	flex-direction: row;
 	justify-content: center;
-	gap: 16px;
+	align-items: center;
+	gap: var(--star-gap);
 }
-.ball-grid--multi .ball-row {
-	width: auto;
-	flex-wrap: nowrap;
-	gap: 6px;
+.ball-row {
+	display: flex;
+	align-items: center;
+	gap: var(--ball-gap);
 }
-.ball-grid--multi .ball-row .ball {
-	width: var(--ball-size);
-	height: var(--ball-size);
-	line-height: var(--ball-size);
-	box-shadow: inset -8px -8px 14px rgba(0,0,0,.15);
+.ball-row--stars {
+	--ball-size-star: calc(var(--ball-size) * var(--star-scale));
 }
-.ball-grid--multi .ball-row .number {
-	font-size: 17px;
-	border-bottom-width: 2px;
+.ball-row--stars .ball {
+	width: var(--ball-size-star);
+	height: var(--ball-size-star);
+	line-height: var(--ball-size-star);
 }
 .lines-stepper {
 	display: flex;
@@ -125,22 +106,22 @@ h1 + p {
 }
 .ball {
 	text-align: center;
-	width: 100px;
-	line-height: 100px;
-	height: 100px;
+	width: var(--ball-size);
+	line-height: var(--ball-size);
+	height: var(--ball-size);
 	border-radius: 50%;
 	flex-shrink: 0;
 	transition: all 0.2s ease-in-out;
-	box-shadow: inset -25px -25px 40px rgba(0,0,0,.15);
+	box-shadow: inset calc(var(--ball-size) * -0.2) calc(var(--ball-size) * -0.2) calc(var(--ball-size) * 0.35) rgba(0,0,0,.15);
 	position: relative;
 	overflow: hidden;
 	pointer-events: none;
 }
 
 .number {
-	font-size: 28px;
+	font-size: max(17px, calc(var(--ball-size) * 0.28));
 	font-weight: bold;
-	border-bottom: 3px solid;
+	border-bottom: 2px solid;
 	display: inline-block;
 	line-height: 1.2;
 }
