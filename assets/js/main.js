@@ -100,9 +100,9 @@ document.getElementById("sort-toggle-switch").addEventListener('change', functio
 
 let draw_type = 'lotto';
 document.getElementById("draw-type-toggle-switch").addEventListener('change', function () {
-    reset_balls();
     draw_type = this.checked ? 'euromillions' : 'lotto';
     lotto_grid.setAttribute('data-draw-type', draw_type);
+    spin();
 });
 
 // --- mode selector ---
@@ -112,8 +112,34 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
         document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
         this.classList.add('active');
         freq_mode = this.dataset.mode;
+        updateLinesStepper();
     });
 });
+
+// --- lines per spin ---
+
+const MAX_LINES = 10;
+const MAX_BIG_LINES = 4; // above this, balls switch to the compact size
+const lines_minus = document.getElementById('lines-minus');
+const lines_plus = document.getElementById('lines-plus');
+const lines_label = document.getElementById('lines-label');
+let line_count = 1;
+
+// Top N gives the same numbers every time, so extra lines would be duplicates
+function linesPerSpin() {
+    return freq_mode === 'topn' ? 1 : line_count;
+}
+
+function updateLinesStepper() {
+    const lines = linesPerSpin();
+    lines_label.textContent = lines + (lines === 1 ? ' line' : ' lines');
+    lines_minus.disabled = lines <= 1;
+    lines_plus.disabled = freq_mode === 'topn' || lines >= MAX_LINES;
+}
+
+lines_minus.addEventListener('click', () => { line_count--; updateLinesStepper(); });
+lines_plus.addEventListener('click', () => { line_count++; updateLinesStepper(); });
+updateLinesStepper();
 
 // --- info popover ---
 
@@ -142,18 +168,18 @@ function reset_balls() {
     lotto_grid.innerHTML = '';
 }
 
-function getBallRow(isStar) {
+function getBallRow(line, isStar) {
     const rowClass = isStar ? 'ball-row--stars' : 'ball-row--numbers';
-    let row = lotto_grid.querySelector('.' + rowClass);
+    let row = line.querySelector('.' + rowClass);
     if (!row) {
         row = document.createElement('div');
         row.setAttribute('class', 'ball-row ' + rowClass);
-        lotto_grid.append(row);
+        line.append(row);
     }
     return row;
 }
 
-function renderBall(number, isStar) {
+function renderBall(line, number, isStar) {
     const ball = document.createElement('div');
     const span = document.createElement('span');
     if (isStar) {
@@ -165,23 +191,39 @@ function renderBall(number, isStar) {
     span.setAttribute('class', 'number');
     span.textContent = number;
     ball.append(span);
-    getBallRow(isStar).append(ball);
+    getBallRow(line, isStar).append(ball);
 }
 
-function generateNumbers(max, quantity, key, isStar) {
+function generateNumbers(line, max, quantity, key, isStar) {
     let numbers = pickNumbers(max, quantity, key);
     if (sort_val) numbers = [...numbers].sort((a, b) => a - b);
-    numbers.forEach(n => renderBall(n, isStar));
+    numbers.forEach(n => renderBall(line, n, isStar));
 }
 
 // --- spin ---
 
-btn_spin.addEventListener("click", function () {
+function spin() {
+    const lines = linesPerSpin();
     reset_balls();
-    if (draw_type === 'lotto') {
-        generateNumbers(59, 6, 'lotto', false);
-    } else {
-        generateNumbers(50, 5, 'em_balls', false);
-        generateNumbers(12, 2, 'em_stars', true);
+    lotto_grid.classList.toggle('ball-grid--compact', lines > MAX_BIG_LINES);
+    lotto_grid.style.setProperty('--lines', lines);
+    for (let i = 0; i < lines; i++) {
+        const line = document.createElement('div');
+        line.setAttribute('class', 'ball-line');
+        lotto_grid.append(line);
+        if (draw_type === 'lotto') {
+            generateNumbers(line, 59, 6, 'lotto', false);
+        } else {
+            generateNumbers(line, 50, 5, 'em_balls', false);
+            generateNumbers(line, 12, 2, 'em_stars', true);
+        }
     }
-});
+}
+
+btn_spin.addEventListener('click', spin);
+
+// Browsers can restore the toggles on reload, so match them before the first spin
+sort_val = document.getElementById('sort-toggle-switch').checked;
+draw_type = document.getElementById('draw-type-toggle-switch').checked ? 'euromillions' : 'lotto';
+lotto_grid.setAttribute('data-draw-type', draw_type);
+spin();

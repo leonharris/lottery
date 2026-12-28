@@ -17,6 +17,12 @@
 		<button id="btn_spin_lotto" class="btn">Spin the balls</button>
 	</div>
 
+	<div class="lines-stepper" role="group" aria-label="Lines per spin">
+		<button id="lines-minus" class="step-btn" aria-label="Fewer lines">&minus;</button>
+		<span id="lines-label" class="lines-label" aria-live="polite">1 line</span>
+		<button id="lines-plus" class="step-btn" aria-label="More lines">+</button>
+	</div>
+
 	<div class="sync-row">
 		<button id="btn_sync" class="btn-sync">Sync results</button>
 		<span id="sync-label" class="sync-label"></span>
@@ -36,7 +42,7 @@
 				<dt>Weighted</dt>
 				<dd>Random, but biased toward numbers drawn more often.</dd>
 				<dt>Top N</dt>
-				<dd>The most frequently drawn numbers in history — same result every spin.</dd>
+				<dd>The most frequently drawn numbers in history — same result every spin, so always one line.</dd>
 			</dl>
 		</div>
 	</div>

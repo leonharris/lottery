@@ -6,8 +6,10 @@ body {
 	font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
 	text-align: center;
 	display: flex;
-	height: 100vh;
-	height: 100dvh;
+	position: relative;
+	box-sizing: border-box;
+	min-height: 100vh;
+	min-height: 100dvh;
 	justify-content: center;
 	align-items: center;
 	flex-direction: column;
@@ -15,7 +17,7 @@ body {
 	line-height: 1.5;
 	background-color: #fffcf6;
 	margin: 0;
-	padding: 0 1rem;
+	padding: 5rem 1rem;
 }
 h1 {
 	margin-top: -2rem;
@@ -25,34 +27,101 @@ h1 {
 h1 + p {
 	margin-bottom: 50px;
 }
+/* Every line stays on a single row: balls shrink to fit narrow screens */
 .ball-grid {
+	--lines: 1;
+	/* Full size, easing down to 80px if the lines would not fit the screen height (390px = everything but the balls) */
+	--ball-max: clamp(80px, calc((100vh - 390px) / var(--lines) - 1rem), 100px);
+	--ball-gap: clamp(6px, 1.6vw, 16px);
+	--star-gap: calc(var(--ball-gap) + 10px);
+	--star-scale: 0.85;
+	--ball-size: min(var(--ball-max), calc((100vw - 2rem - 5 * var(--ball-gap)) / 6));
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 1rem;
 }
-.ball-row {
+.ball-grid[data-draw-type=euromillions] {
+	--ball-size: min(var(--ball-max), calc((100vw - 2rem - 5 * var(--ball-gap) - var(--star-gap)) / 7));
+}
+/* Many lines: smaller balls */
+.ball-grid--compact {
+	--ball-max: 52px;
+	--ball-gap: 6px;
+	--star-scale: 1;
+	gap: 10px;
+}
+.ball-line {
 	display: flex;
 	justify-content: center;
-	gap: 1rem;
-	flex-wrap: wrap;
-	width: 100%;
+	align-items: center;
+	gap: var(--star-gap);
+}
+.ball-row {
+	display: flex;
+	align-items: center;
+	gap: var(--ball-gap);
+}
+.ball-row--stars {
+	--ball-size-star: calc(var(--ball-size) * var(--star-scale));
 }
 .ball-row--stars .ball {
-	width: 85px;
-	height: 85px;
-	line-height: 85px;
+	width: var(--ball-size-star);
+	height: var(--ball-size-star);
+	line-height: var(--ball-size-star);
 }
-.ball-row--stars .number {
-	font-size: 24px;
+/* Wider screens: larger gap with a divider between main numbers and stars */
+@media (min-width: 700px) {
+	.ball-grid {
+		--star-gap: 64px;
+	}
+	.ball-grid--compact {
+		--star-gap: 44px;
+	}
+	.ball-row--stars {
+		position: relative;
+	}
+	.ball-row--stars::before {
+		content: '';
+		position: absolute;
+		top: 10%;
+		bottom: 10%;
+		left: calc(var(--star-gap) / -2 - 1px);
+		width: 2px;
+		border-radius: 1px;
+		background: #d0ccc2;
+	}
 }
-.ball-row--stars .ball {
-	width: 85px;
-	height: 85px;
-	line-height: 85px;
+.lines-stepper {
+	display: flex;
+	align-items: center;
+	gap: 8px;
 }
-.ball-row--stars .number {
-	font-size: 24px;
+.lines-label {
+	min-width: 4.5rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+.step-btn {
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #e8e8e8;
+	color: navy;
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+.step-btn:hover:not(:disabled) {
+	background: #d4d4d4;
+}
+.step-btn:disabled {
+	opacity: 0.4;
+	cursor: default;
 }
 .actions {
 	display: flex;
@@ -61,22 +130,22 @@ h1 + p {
 }
 .ball {
 	text-align: center;
-	width: 100px;
-	line-height: 100px;
-	height: 100px;
+	width: var(--ball-size);
+	line-height: var(--ball-size);
+	height: var(--ball-size);
 	border-radius: 50%;
 	flex-shrink: 0;
 	transition: all 0.2s ease-in-out;
-	box-shadow: inset -25px -25px 40px rgba(0,0,0,.15);
+	box-shadow: inset calc(var(--ball-size) * -0.2) calc(var(--ball-size) * -0.2) calc(var(--ball-size) * 0.35) rgba(0,0,0,.15);
 	position: relative;
 	overflow: hidden;
 	pointer-events: none;
 }
 
 .number {
-	font-size: 28px;
+	font-size: max(17px, calc(var(--ball-size) * 0.28));
 	font-weight: bold;
-	border-bottom: 3px solid;
+	border-bottom: 2px solid;
 	display: inline-block;
 	line-height: 1.2;
 }
